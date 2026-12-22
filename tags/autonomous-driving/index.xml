@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Autonomous Driving | Chengran Yuan</title><link>https://chengran-yuan.github.io/tags/autonomous-driving/</link><atom:link href="https://chengran-yuan.github.io/tags/autonomous-driving/index.xml" rel="self" type="application/rss+xml"/><description>Autonomous Driving</description><generator>Hugo Blox Builder (https://hugoblox.com)</generator><language>en-US</language><lastBuildDate>Sat, 01 Nov 2025 00:00:00 +0000</lastBuildDate><image><url>https://chengran-yuan.github.io/media/icon_hu_3c1c4dd30d838f20.png</url><title>Autonomous Driving</title><link>https://chengran-yuan.github.io/tags/autonomous-driving/</link></image><item><title>MAP-World · World Models for Motion Planning</title><link>https://chengran-yuan.github.io/projects/project_1/</link><pubDate>Sat, 01 Nov 2025 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/projects/project_1/</guid><description>&lt;p&gt;&lt;strong&gt;Contributor&lt;/strong&gt; · August – November 2025&lt;/p&gt;
+&lt;p&gt;Co-designed an anchor-free planner that combines masked action prediction with a path-integral world model.&lt;/p&gt;
+&lt;p&gt;The planner fills in missing actions in a sequence instead of choosing from a fixed set of candidate trajectories. Prepared the visualizations and co-wrote the paper.&lt;/p&gt;
+&lt;p&gt;On NAVSIM navtest, MAP-World achieved &lt;strong&gt;88.8 PDMS and 85.0 EPDMS&lt;/strong&gt;. Inference took &lt;strong&gt;13.5 ms&lt;/strong&gt; on an NVIDIA RTX 4090.&lt;/p&gt;
+&lt;p&gt;
+&lt;/p&gt;</description></item><item><title>PIE · Interaction-Aware Motion Planning</title><link>https://chengran-yuan.github.io/projects/pie/</link><pubDate>Tue, 01 Jul 2025 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/projects/pie/</guid><description>&lt;p&gt;&lt;strong&gt;Project lead&lt;/strong&gt; · March – July 2025&lt;/p&gt;
+&lt;p&gt;Designed an interaction module that uses predicted traffic movements to refine the vehicle’s trajectory.&lt;/p&gt;
+&lt;p&gt;Developed a bidirectional Mamba module for camera–LiDAR fusion and a decoder for generating candidate trajectories.&lt;/p&gt;
+&lt;p&gt;PIE achieved &lt;strong&gt;88.9 PDMS and 85.6 EPDMS&lt;/strong&gt; on NAVSIM without ensembling or data augmentation. The paper was shortlisted for
+.&lt;/p&gt;
+&lt;p&gt;
+&lt;/p&gt;</description></item><item><title>DRAMA · Efficient Motion Planning with Mamba</title><link>https://chengran-yuan.github.io/projects/drama/</link><pubDate>Mon, 01 Jul 2024 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/projects/drama/</guid><description>&lt;p&gt;&lt;strong&gt;Project lead&lt;/strong&gt; · May – July 2024&lt;/p&gt;
+&lt;p&gt;Developed a Mamba-based planner that combines multi-camera and LiDAR features in a bird’s-eye view.&lt;/p&gt;
+&lt;p&gt;Designed the feature fusion module and a hybrid Mamba–Transformer decoder to process long sequences and predict the vehicle’s trajectory.&lt;/p&gt;
+&lt;p&gt;DRAMA achieved &lt;strong&gt;85.5 PDMS&lt;/strong&gt; on NAVSIM, outperforming the TransFuser baseline with fewer parameters and faster training. The team presented DRAMA at ISRR 2024.&lt;/p&gt;
+&lt;p&gt;
+&lt;/p&gt;</description></item></channel></rss>

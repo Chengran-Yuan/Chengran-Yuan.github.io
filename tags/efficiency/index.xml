@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Efficiency | Chengran Yuan</title><link>https://chengran-yuan.github.io/tags/efficiency/</link><atom:link href="https://chengran-yuan.github.io/tags/efficiency/index.xml" rel="self" type="application/rss+xml"/><description>Efficiency</description><generator>Hugo Blox Builder (https://hugoblox.com)</generator><language>en-US</language><lastBuildDate>Wed, 12 Nov 2025 00:00:00 +0000</lastBuildDate><image><url>https://chengran-yuan.github.io/media/icon_hu_3c1c4dd30d838f20.png</url><title>Efficiency</title><link>https://chengran-yuan.github.io/tags/efficiency/</link></image><item><title>14 Ways to Reduce Token Usage in Claude Code</title><link>https://chengran-yuan.github.io/blogs/claude_code/</link><pubDate>Wed, 12 Nov 2025 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/blogs/claude_code/</guid><description>&lt;p&gt;Claude Code is a powerful AI coding assistant, but costs can add up quickly if not used efficiently. Here are 14 proven strategies to optimize your usage and save money while maintaining productivity.&lt;/p&gt;
+&lt;h2 id="cost-optimization-strategies"&gt;Cost Optimization Strategies&lt;/h2&gt;
+&lt;h3 id="1-model-selection-is-critical"&gt;1. Model Selection is Critical&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Use Claude 3 Haiku by default&lt;/strong&gt; - costs only 1/5 of Sonnet. It&amp;rsquo;s extremely fast and cheap for:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Debugging tasks&lt;/li&gt;
+&lt;li&gt;File reading operations&lt;/li&gt;
+&lt;li&gt;Simple code searches&lt;/li&gt;
+&lt;li&gt;Routine refactoring&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="callout flex px-4 py-3 mb-6 rounded-md border-l-4 bg-emerald-100 dark:bg-emerald-900 border-emerald-500"
+data-callout="tip"
+data-callout-metadata=""&gt;
+&lt;span class="callout-icon pr-3 pt-1 text-emerald-600 dark:text-emerald-300"&gt;
+&lt;svg height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;&lt;path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;div class="callout-content dark:text-neutral-300"&gt;
+&lt;div class="callout-title font-semibold mb-1"&gt;Tip&lt;/div&gt;
+&lt;div class="callout-body"&gt;&lt;p&gt;Only escalate to Sonnet when you need complex reasoning or architectural decisions.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class="callout flex px-4 py-3 mb-6 rounded-md border-l-4 bg-emerald-100 dark:bg-emerald-900 border-emerald-500"
+data-callout="tip"
+data-callout-metadata=""&gt;
+&lt;span class="callout-icon pr-3 pt-1 text-emerald-600 dark:text-emerald-300"&gt;
+&lt;svg height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;&lt;path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;div class="callout-content dark:text-neutral-300"&gt;
+&lt;div class="callout-title font-semibold mb-1"&gt;Tip&lt;/div&gt;
+&lt;div class="callout-body"&gt;&lt;ol&gt;
+&lt;li&gt;type &lt;strong&gt;/model&lt;/strong&gt; in terminal&lt;/li&gt;
+&lt;li&gt;choose &lt;strong&gt;haiku&lt;/strong&gt; model&lt;/li&gt;
+&lt;/ol&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;For more details, please refer to this
+.&lt;/p&gt;
+&lt;h3 id="2-use-search-instead-of-read"&gt;2. Use Search Instead of Read&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;&amp;ldquo;Search for X in file&amp;rdquo; costs 100x less than &amp;ldquo;read file&amp;rdquo;&lt;/strong&gt;. The Read tool loads entire file contents into context, while Grep only extracts matching lines.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Example:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;❌ &amp;#34;Read config.yaml and find database settings&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;✅ &amp;#34;Search for &amp;#39;database&amp;#39; in config.yaml&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="3-read-files-in-chunks"&gt;3. Read Files in Chunks&lt;/h3&gt;
+&lt;p&gt;Specify line numbers when reading large files: &lt;code&gt;&amp;quot;read lines 1-100 of server.js&amp;quot;&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;This saves &lt;strong&gt;100x cost&lt;/strong&gt; compared to reading entire files unnecessarily.&lt;/p&gt;
+&lt;h3 id="4-parallel-operations"&gt;4. Parallel Operations&lt;/h3&gt;
+&lt;p&gt;Execute multiple operations simultaneously in a single message. Reading 3 files in parallel = cost of 1 file, but &lt;strong&gt;3x faster&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Example:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;In a single message:
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;1. Search for handleError in src/utils.js
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;2. Search for validateInput in src/validators.js
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;3. Search for logMessage in src/logger.js
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="5-leverage-explore-agent"&gt;5. Leverage Explore Agent&lt;/h3&gt;
+&lt;p&gt;Use the Task tool with &lt;code&gt;subagent_type=Explore&lt;/code&gt; for codebase exploration. It&amp;rsquo;s &lt;strong&gt;5x cheaper&lt;/strong&gt; than manual searching and automatically finds relevant code patterns.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Example:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Use Task agent to explore how error handling works in this codebase
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="6-plan-before-modifying"&gt;6. Plan Before Modifying&lt;/h3&gt;
+&lt;p&gt;Always create a plan using TodoWrite before major refactoring. This helps:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Estimate scope and complexity&lt;/li&gt;
+&lt;li&gt;Avoid costly rework&lt;/li&gt;
+&lt;li&gt;Track progress systematically&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;strong&gt;Example:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Create a detailed plan for refactoring the authentication module before making any changes
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="7-set-budget-alerts"&gt;7. Set Budget Alerts&lt;/h3&gt;
+&lt;p&gt;Configure budget warnings at &lt;strong&gt;70% and 90%&lt;/strong&gt; thresholds to prevent overspending. This gives you time to adjust usage patterns before hitting limits.&lt;/p&gt;
+&lt;h3 id="8-limit-search-results"&gt;8. Limit Search Results&lt;/h3&gt;
+&lt;p&gt;Request only the top 50 matches when searching. This keeps results precise and economical.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Example:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Search for &amp;#39;TODO&amp;#39; in src/, limit to 50 results
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="9-ask-specific-questions-once"&gt;9. Ask Specific Questions Once&lt;/h3&gt;
+&lt;p&gt;&lt;strong&gt;Reduce multi-turn interactions&lt;/strong&gt; by asking precise, comprehensive questions. This can cut costs by &lt;strong&gt;2/3&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Bad:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;1. &amp;#34;What files are in src/?&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;2. &amp;#34;Read utils.js&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;3. &amp;#34;What does formatDate do?&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;4. &amp;#34;Show me examples of its usage&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Good:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-zed" data-lang="zed"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="err"&gt;&amp;#34;&lt;/span&gt;&lt;span class="n"&gt;Search&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;for&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;formatDate&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;function&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;in&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;src/&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;show&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kt"&gt;definition&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;and&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;top&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;3&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;usage&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;examples&lt;/span&gt;&lt;span class="err"&gt;&amp;#34;&lt;/span&gt;&lt;span class="w"&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="10-use-path-shortcuts"&gt;10. Use Path Shortcuts&lt;/h3&gt;
+&lt;p&gt;Provide clear file paths and line numbers when you know them. This makes operations more efficient and reduces exploration overhead.&lt;/p&gt;
+&lt;h3 id="11-create-task-lists-upfront"&gt;11. Create Task Lists Upfront&lt;/h3&gt;
+&lt;p&gt;Plan execution order before starting work. This &lt;strong&gt;boosts efficiency by 40%&lt;/strong&gt; and prevents redundant operations.&lt;/p&gt;
+&lt;h3 id="12-smart-reading"&gt;12. Smart Reading&lt;/h3&gt;
+&lt;p&gt;Load only necessary code lines. If you need to check a function signature, don&amp;rsquo;t read the entire file.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Example:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Read lines 45-60 of api.js (where handleRequest is defined)
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="13-avoid-repeat-questions"&gt;13. Avoid Repeat Questions&lt;/h3&gt;
+&lt;p&gt;Reuse conversation context. Information already discussed is free to reference again. Build on previous responses instead of asking from scratch.&lt;/p&gt;
+&lt;h3 id="14-filter-before-processing"&gt;14. Filter Before Processing&lt;/h3&gt;
+&lt;p&gt;Use glob patterns and type filters to narrow down search scope. The system filters irrelevant data first, potentially &lt;strong&gt;saving up to 95% cost&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Example:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Search for &amp;#39;useState&amp;#39; in src/**/*.tsx (only TypeScript React files)
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="automation-setup"&gt;Automation Setup&lt;/h2&gt;
+&lt;h3 id="configure-project-level-guidelines"&gt;Configure Project-Level Guidelines&lt;/h3&gt;
+&lt;p&gt;Create a &lt;code&gt;CLAUDE.md&lt;/code&gt; file in your project root:&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gh"&gt;# Claude Code Usage Guidelines
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gh"&gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gu"&gt;## Cost Optimization Rules
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="gu"&gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;1.&lt;/span&gt; &lt;span class="gs"&gt;**Model Selection**&lt;/span&gt;: Use Haiku for file operations and searches
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;2.&lt;/span&gt; &lt;span class="gs"&gt;**File Operations**&lt;/span&gt;: Always use Grep/search instead of Read when possible
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;3.&lt;/span&gt; &lt;span class="gs"&gt;**Planning**&lt;/span&gt;: Create TodoWrite plan before major refactoring
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;4.&lt;/span&gt; &lt;span class="gs"&gt;**Context Reuse**&lt;/span&gt;: Reference previous information in conversation
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;&lt;span class="k"&gt;5.&lt;/span&gt; &lt;span class="gs"&gt;**Specific Requests**&lt;/span&gt;: Ask precise, single-purpose questions
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="create-custom-slash-commands"&gt;Create Custom Slash Commands&lt;/h3&gt;
+&lt;p&gt;In &lt;code&gt;.claude/commands/&lt;/code&gt; directory:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;search.md:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Search for {{pattern}} in {{path}}. Limit results to 50 matches.
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;plan.md:&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Create a detailed plan using TodoWrite before making code changes.
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Break down into specific, measurable steps.
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="cost-saving-examples"&gt;Cost-Saving Examples&lt;/h2&gt;
+&lt;h3 id="before-optimization"&gt;Before Optimization:&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;User: &amp;#34;Help me understand this codebase&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Claude: [Reads 50 files, costs $5]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="after-optimization"&gt;After Optimization:&lt;/h3&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;User: &amp;#34;Use Explore agent to find how user authentication works&amp;#34;
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;Claude: [Uses targeted search, costs $0.50]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Result: 90% cost reduction with same outcome&lt;/strong&gt;&lt;/p&gt;
+&lt;h2 id="key-takeaways"&gt;Key Takeaways&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;Think before you prompt&lt;/strong&gt; - Plan your questions to minimize iterations&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Search, don&amp;rsquo;t read&lt;/strong&gt; - Grep is your best friend&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Parallel everything&lt;/strong&gt; - Batch operations in single messages&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Use the right tool&lt;/strong&gt; - Haiku for routine tasks, Sonnet for complexity&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Document your patterns&lt;/strong&gt; - Create CLAUDE.md to enforce best practices&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;By following these strategies, you can reduce Claude Code costs by &lt;strong&gt;60-90%&lt;/strong&gt; while maintaining or even improving productivity.&lt;/p&gt;
+&lt;div class="callout flex px-4 py-3 mb-6 rounded-md border-l-4 bg-blue-100 dark:bg-blue-900 border-blue-500"
+data-callout="note"
+data-callout-metadata=""&gt;
+&lt;span class="callout-icon pr-3 pt-1 text-blue-600 dark:text-blue-300"&gt;
+&lt;svg height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"&gt;&lt;path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m16.862 4.487l1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8l.8-2.685a4.5 4.5 0 0 1 1.13-1.897zm0 0L19.5 7.125"/&gt;&lt;/svg&gt;
+&lt;/span&gt;
+&lt;div class="callout-content dark:text-neutral-300"&gt;
+&lt;div class="callout-title font-semibold mb-1"&gt;Note&lt;/div&gt;
+&lt;div class="callout-body"&gt;&lt;p&gt;These techniques are based on real usage patterns and token consumption analysis. Your mileage may vary depending on project complexity and workflow.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</description></item></channel></rss>

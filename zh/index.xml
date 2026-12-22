@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>袁成冉</title><link>https://chengran-yuan.github.io/zh/</link><atom:link href="https://chengran-yuan.github.io/zh/index.xml" rel="self" type="application/rss+xml"/><description>袁成冉</description><generator>Hugo Blox Builder (https://hugoblox.com)</generator><language>zh-Hans</language><lastBuildDate>Mon, 24 Oct 2022 00:00:00 +0000</lastBuildDate><image><url>https://chengran-yuan.github.io/media/icon_hu_3c1c4dd30d838f20.png</url><title>袁成冉</title><link>https://chengran-yuan.github.io/zh/</link></image><item><title>一把椅子需要多少个点？</title><link>https://chengran-yuan.github.io/zh/blogs/superquadrics/</link><pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/blogs/superquadrics/</guid><description>&lt;p&gt;打开
+，选中「扶手椅」，把「曲面」切换成「点云」。选 2K 时，几条细腿上能看出明显的空隙。换到 32K，连坐垫边缘的弧度也清楚了。描述这把椅子的参数变了多少？&lt;/p&gt;
+&lt;p&gt;一个都没变。两组点云来自同样的十个部件。&lt;/p&gt;
+&lt;h2 id="调点数再改扶手"&gt;调点数，再改扶手&lt;/h2&gt;
+&lt;p&gt;先固定视角，在 2K 和 32K 之间切换，留意坐垫和椅腿。演示程序按表面积给各个部件分配采样点。坐垫分到的点多，每条细腿分到的点少，点数不足时，那些空隙在椅腿上尤其显眼。&lt;/p&gt;
+&lt;p&gt;接着固定点数，点选一侧扶手，把「横截面指数 ε₂」慢慢调到 1。从上方看，扶手前端的棱角逐渐变圆。切回「曲面」，刚才的修改依然保留着。&lt;/p&gt;
+&lt;p&gt;这两个操作发生在不同阶段。形状指数决定曲面的轮廓，采样点数决定我们用多密的点来描绘这张曲面。&lt;/p&gt;
+&lt;h2 id="扩散模型在哪一步起作用"&gt;扩散模型在哪一步起作用？&lt;/h2&gt;
+&lt;p&gt;在
+这篇论文中，模型学习对描述物体部件的参数逐步去噪。每个部件都有自己的尺寸、位置、朝向和两个形状指数。确定这组参数后，改变点云密度就只需要重新采样，无需再走一遍去噪过程。&lt;/p&gt;
+&lt;p&gt;网页里的扶手椅由手工设定的参数构成。点击「模拟去噪」，程序会从受到扰动的参数逐渐插值到这把椅子。中途按下暂停，可以看到部件的位置、朝向和形状如何一起变化。&lt;/p&gt;
+&lt;p&gt;最后还有个小实验。选择「单体」，把两个指数都调到 1。先固定其中一个，调小另一个，再交换两者的数值。把模型转过四分之一圈，最容易看清两个指数分别影响哪个方向。&lt;/p&gt;</description></item><item><title>Rethinking 3D Shape Generation: Diffusion over Superquadrics</title><link>https://chengran-yuan.github.io/zh/publications/superquadrics/</link><pubDate>Mon, 06 Jul 2026 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/publications/superquadrics/</guid><description>&lt;p&gt;
+· PMLR 306, 78925–78942.&lt;/p&gt;</description></item><item><title>如何减少 Claude Code 的 Token 消耗</title><link>https://chengran-yuan.github.io/zh/blogs/claude_code/</link><pubDate>Wed, 12 Nov 2025 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/blogs/claude_code/</guid><description>&lt;p&gt;使用 Claude Code 时，读取过多无关内容会增加开销。下面是我整理的 14 个技巧，帮助你在开发中控制用量。&lt;/p&gt;
+&lt;h2 id="控制成本的-14-个技巧"&gt;控制成本的 14 个技巧&lt;/h2&gt;
+&lt;h3 id="1-根据任务选择模型"&gt;1. 根据任务选择模型&lt;/h3&gt;
+&lt;p&gt;调试、读取文件、简单检索和常规重构可以先用 Claude 3 Haiku。遇到复杂推理或架构决策时，再切换到 Sonnet。&lt;/p&gt;
+&lt;p&gt;在终端输入 &lt;code&gt;/model&lt;/code&gt;，选择可用模型。详见
+。&lt;/p&gt;
+&lt;h3 id="2-先搜索再读取"&gt;2. 先搜索，再读取&lt;/h3&gt;
+&lt;p&gt;Read 会把文件内容放入上下文，Grep 可以只返回匹配行。例如，直接在 &lt;code&gt;config.yaml&lt;/code&gt; 中搜索 &lt;code&gt;database&lt;/code&gt;，无需读取整份配置。&lt;/p&gt;
+&lt;h3 id="3-分段读取大文件"&gt;3. 分段读取大文件&lt;/h3&gt;
+&lt;p&gt;明确指定范围，例如“读取 server.js 第 1 至 100 行”。&lt;/p&gt;
+&lt;h3 id="4-并行处理独立任务"&gt;4. 并行处理独立任务&lt;/h3&gt;
+&lt;p&gt;在一条消息中列出互不依赖的操作，减少等待时间。&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-fallback" data-lang="fallback"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;在 src/utils.js 中查找 handleError
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;在 src/validators.js 中查找 validateInput
+&lt;/span&gt;&lt;/span&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;在 src/logger.js 中查找 logMessage
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id="5-使用-explore-探索代码库"&gt;5. 使用 Explore 探索代码库&lt;/h3&gt;
+&lt;p&gt;可以让 Task 工具使用 &lt;code&gt;subagent_type=Explore&lt;/code&gt; 调查项目，例如“用 Explore 梳理这个项目的错误处理流程”。&lt;/p&gt;
+&lt;h3 id="6-修改前先做计划"&gt;6. 修改前先做计划&lt;/h3&gt;
+&lt;p&gt;大型重构前，用 TodoWrite 列出具体步骤，评估范围和复杂度，跟踪进度并减少返工。例如，先为身份验证模块拟定重构计划。&lt;/p&gt;
+&lt;h3 id="7-设置预算提醒"&gt;7. 设置预算提醒&lt;/h3&gt;
+&lt;p&gt;在预算使用达到 70% 和 90% 时提醒自己，及时调整用量。&lt;/p&gt;
+&lt;h3 id="8-限制搜索结果"&gt;8. 限制搜索结果&lt;/h3&gt;
+&lt;p&gt;例如“在 src/ 中搜索 TODO，只返回前 50 条结果”。&lt;/p&gt;
+&lt;h3 id="9-一次说清问题"&gt;9. 一次说清问题&lt;/h3&gt;
+&lt;p&gt;可以把查找文件、阅读定义和寻找示例合并为一个请求：“在 src/ 中搜索 formatDate，展示函数定义和三个调用示例。”&lt;/p&gt;
+&lt;h3 id="10-直接提供路径"&gt;10. 直接提供路径&lt;/h3&gt;
+&lt;p&gt;已知文件路径和行号时，直接写在请求中，减少探索开销。&lt;/p&gt;
+&lt;h3 id="11-提前列出任务"&gt;11. 提前列出任务&lt;/h3&gt;
+&lt;p&gt;先安排执行顺序，避免重复操作。&lt;/p&gt;
+&lt;h3 id="12-只读取必要的代码"&gt;12. 只读取必要的代码&lt;/h3&gt;
+&lt;p&gt;确认函数签名时，指定相关行即可。例如“读取 api.js 中定义 handleRequest 的第 45 至 60 行”。&lt;/p&gt;
+&lt;h3 id="13-复用对话上下文"&gt;13. 复用对话上下文&lt;/h3&gt;
+&lt;p&gt;基于前面的回答继续提问，避免重复检索已经讨论过的信息。&lt;/p&gt;
+&lt;h3 id="14-先过滤再处理"&gt;14. 先过滤再处理&lt;/h3&gt;
+&lt;p&gt;用文件名模式和类型缩小搜索范围。例如，只在 &lt;code&gt;src/**/*.tsx&lt;/code&gt; 中搜索 &lt;code&gt;useState&lt;/code&gt;。&lt;/p&gt;
+&lt;h2 id="自动化配置"&gt;自动化配置&lt;/h2&gt;
+&lt;h3 id="项目级规则"&gt;项目级规则&lt;/h3&gt;
+&lt;p&gt;在项目根目录的 &lt;code&gt;CLAUDE.md&lt;/code&gt; 中记录常用规则，包括优先搜索、并行执行独立任务、重构前规划、复用上下文以及明确每次请求的目标。&lt;/p&gt;
+&lt;h3 id="自定义斜杠命令"&gt;自定义斜杠命令&lt;/h3&gt;
+&lt;p&gt;在 &lt;code&gt;.claude/commands/&lt;/code&gt; 下创建两个文件。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;search.md&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;在 {{path}} 中搜索 {{pattern}}，最多返回 50 条结果。
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;plan.md&lt;/strong&gt;&lt;/p&gt;
+&lt;div class="highlight"&gt;&lt;pre tabindex="0" class="chroma"&gt;&lt;code class="language-markdown" data-lang="markdown"&gt;&lt;span class="line"&gt;&lt;span class="cl"&gt;修改代码前用 TodoWrite 制订详细计划，把工作拆成具体、可验证的步骤。
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h2 id="成本对比示例"&gt;成本对比示例&lt;/h2&gt;
+&lt;p&gt;“帮我理解整个代码库”可能需要读取 50 个文件，示例费用为 5 美元。把问题缩小为“用 Explore 查明用户认证的实现方式”后，定向检索的示例费用为 0.5 美元，减少了 90%。&lt;/p&gt;
+&lt;h2 id="小结"&gt;小结&lt;/h2&gt;
+&lt;p&gt;先明确问题，优先搜索，批量处理独立任务，按复杂度选择模型，并将常用做法写进 CLAUDE.md。实际节省幅度会随项目和工作流程而变化。&lt;/p&gt;</description></item><item><title>MAP-World · 面向运动规划的世界模型</title><link>https://chengran-yuan.github.io/zh/projects/project_1/</link><pubDate>Sat, 01 Nov 2025 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/projects/project_1/</guid><description>&lt;p&gt;&lt;strong&gt;项目成员&lt;/strong&gt; · 2025 年 8 月至 11 月&lt;/p&gt;
+&lt;p&gt;参与设计结合掩码动作预测和路径积分世界模型的无锚点规划器。&lt;/p&gt;
+&lt;p&gt;规划器通过补全序列中缺失的动作生成轨迹，无需从预设轨迹中选择。负责制作可视化图表，参与论文撰写。&lt;/p&gt;
+&lt;p&gt;MAP-World 在 NAVSIM navtest 上取得 &lt;strong&gt;88.8 PDMS 和 85.0 EPDMS&lt;/strong&gt;，在 NVIDIA RTX 4090 上的推理延迟为 &lt;strong&gt;13.5 毫秒&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;
+&lt;/p&gt;</description></item><item><title>PIE: Perception and Interaction Enhanced End-to-End Motion Planning for Autonomous Driving</title><link>https://chengran-yuan.github.io/zh/publications/pie/</link><pubDate>Tue, 23 Sep 2025 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/publications/pie/</guid><description>&lt;p&gt;PIE 在
+的基础上进一步研究了交通参与者之间的交互。&lt;/p&gt;</description></item><item><title>PIE · 感知与交互增强的运动规划</title><link>https://chengran-yuan.github.io/zh/projects/pie/</link><pubDate>Tue, 01 Jul 2025 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/projects/pie/</guid><description>&lt;p&gt;&lt;strong&gt;项目负责人&lt;/strong&gt; · 2025 年 3 月至 7 月&lt;/p&gt;
+&lt;p&gt;设计动作与运动交互模块，利用周围交通参与者的运动预测结果优化自车轨迹。&lt;/p&gt;
+&lt;p&gt;设计双向 Mamba 模块来融合相机与激光雷达特征，并开发解码器来生成候选轨迹。&lt;/p&gt;
+&lt;p&gt;在不使用模型集成和数据增强的情况下，PIE 在 NAVSIM 上取得 &lt;strong&gt;88.9 PDMS 和 85.6 EPDMS&lt;/strong&gt;，入围
+。&lt;/p&gt;
+&lt;p&gt;
+&lt;/p&gt;</description></item><item><title>AGI-Elo: How Far Are We From Mastering A Task?</title><link>https://chengran-yuan.github.io/zh/publications/agi-elo/</link><pubDate>Mon, 19 May 2025 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/publications/agi-elo/</guid><description/></item><item><title>RMP-YOLO: A Robust Motion Predictor for Partially Observable Scenarios even if You Only Look Once</title><link>https://chengran-yuan.github.io/zh/publications/rmp-yolo/</link><pubDate>Mon, 19 May 2025 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/publications/rmp-yolo/</guid><description/></item><item><title>3D Affordance Keypoint Detection for Robotic Manipulation</title><link>https://chengran-yuan.github.io/zh/publications/3daffordance/</link><pubDate>Mon, 14 Oct 2024 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/publications/3daffordance/</guid><description/></item><item><title>DRAMA: An Efficient End-to-End Motion Planner for Autonomous Driving with Mamba</title><link>https://chengran-yuan.github.io/zh/publications/drama/</link><pubDate>Tue, 01 Oct 2024 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/publications/drama/</guid><description/></item><item><title>ControlMTR: Control-guided motion transformer with scene-compliant intention points for feasible motion prediction</title><link>https://chengran-yuan.github.io/zh/publications/controlmtr/</link><pubDate>Tue, 24 Sep 2024 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/publications/controlmtr/</guid><description/></item><item><title>DRAMA · 基于 Mamba 的高效运动规划</title><link>https://chengran-yuan.github.io/zh/projects/drama/</link><pubDate>Mon, 01 Jul 2024 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/projects/drama/</guid><description>&lt;p&gt;&lt;strong&gt;项目负责人&lt;/strong&gt; · 2024 年 5 月至 7 月&lt;/p&gt;
+&lt;p&gt;开发基于 Mamba 的规划器，在鸟瞰视角下融合多路相机与激光雷达特征。&lt;/p&gt;
+&lt;p&gt;设计特征融合模块和 Mamba–Transformer 混合解码器，用于处理长序列并预测自车轨迹。&lt;/p&gt;
+&lt;p&gt;DRAMA 在 NAVSIM 上取得 &lt;strong&gt;85.5 PDMS&lt;/strong&gt;，以更少的参数和更短的训练时间超过了 TransFuser 基线。团队在 ISRR 2024 上报告了这项工作。&lt;/p&gt;
+&lt;p&gt;
+&lt;/p&gt;</description></item><item><title>经历</title><link>https://chengran-yuan.github.io/zh/experience/</link><pubDate>Tue, 24 Oct 2023 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/experience/</guid><description/></item><item><title>DriveSceneGen: Generating diverse and realistic driving scenarios from scratch</title><link>https://chengran-yuan.github.io/zh/publications/drivescenegen/</link><pubDate>Tue, 26 Sep 2023 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/publications/drivescenegen/</guid><description/></item></channel></rss>

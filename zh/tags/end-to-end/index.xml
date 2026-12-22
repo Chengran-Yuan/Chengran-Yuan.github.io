@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>End-to-End | 袁成冉</title><link>https://chengran-yuan.github.io/zh/tags/end-to-end/</link><atom:link href="https://chengran-yuan.github.io/zh/tags/end-to-end/index.xml" rel="self" type="application/rss+xml"/><description>End-to-End</description><generator>Hugo Blox Builder (https://hugoblox.com)</generator><language>zh-Hans</language><lastBuildDate>Sat, 01 Nov 2025 00:00:00 +0000</lastBuildDate><image><url>https://chengran-yuan.github.io/media/icon_hu_3c1c4dd30d838f20.png</url><title>End-to-End</title><link>https://chengran-yuan.github.io/zh/tags/end-to-end/</link></image><item><title>MAP-World · 面向运动规划的世界模型</title><link>https://chengran-yuan.github.io/zh/projects/project_1/</link><pubDate>Sat, 01 Nov 2025 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/projects/project_1/</guid><description>&lt;p&gt;&lt;strong&gt;项目成员&lt;/strong&gt; · 2025 年 8 月至 11 月&lt;/p&gt;
+&lt;p&gt;参与设计结合掩码动作预测和路径积分世界模型的无锚点规划器。&lt;/p&gt;
+&lt;p&gt;规划器通过补全序列中缺失的动作生成轨迹，无需从预设轨迹中选择。负责制作可视化图表，参与论文撰写。&lt;/p&gt;
+&lt;p&gt;MAP-World 在 NAVSIM navtest 上取得 &lt;strong&gt;88.8 PDMS 和 85.0 EPDMS&lt;/strong&gt;，在 NVIDIA RTX 4090 上的推理延迟为 &lt;strong&gt;13.5 毫秒&lt;/strong&gt;。&lt;/p&gt;
+&lt;p&gt;
+&lt;/p&gt;</description></item></channel></rss>

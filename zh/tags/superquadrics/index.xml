@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Superquadrics | 袁成冉</title><link>https://chengran-yuan.github.io/zh/tags/superquadrics/</link><atom:link href="https://chengran-yuan.github.io/zh/tags/superquadrics/index.xml" rel="self" type="application/rss+xml"/><description>Superquadrics</description><generator>Hugo Blox Builder (https://hugoblox.com)</generator><language>zh-Hans</language><lastBuildDate>Sun, 20 Dec 2026 00:00:00 +0000</lastBuildDate><image><url>https://chengran-yuan.github.io/media/icon_hu_3c1c4dd30d838f20.png</url><title>Superquadrics</title><link>https://chengran-yuan.github.io/zh/tags/superquadrics/</link></image><item><title>一把椅子需要多少个点？</title><link>https://chengran-yuan.github.io/zh/blogs/superquadrics/</link><pubDate>Sun, 20 Dec 2026 00:00:00 +0000</pubDate><guid>https://chengran-yuan.github.io/zh/blogs/superquadrics/</guid><description>&lt;p&gt;打开
+，选中「扶手椅」，把「曲面」切换成「点云」。选 2K 时，几条细腿上能看出明显的空隙。换到 32K，连坐垫边缘的弧度也清楚了。描述这把椅子的参数变了多少？&lt;/p&gt;
+&lt;p&gt;一个都没变。两组点云来自同样的十个部件。&lt;/p&gt;
+&lt;h2 id="调点数再改扶手"&gt;调点数，再改扶手&lt;/h2&gt;
+&lt;p&gt;先固定视角，在 2K 和 32K 之间切换，留意坐垫和椅腿。演示程序按表面积给各个部件分配采样点。坐垫分到的点多，每条细腿分到的点少，点数不足时，那些空隙在椅腿上尤其显眼。&lt;/p&gt;
+&lt;p&gt;接着固定点数，点选一侧扶手，把「横截面指数 ε₂」慢慢调到 1。从上方看，扶手前端的棱角逐渐变圆。切回「曲面」，刚才的修改依然保留着。&lt;/p&gt;
+&lt;p&gt;这两个操作发生在不同阶段。形状指数决定曲面的轮廓，采样点数决定我们用多密的点来描绘这张曲面。&lt;/p&gt;
+&lt;h2 id="扩散模型在哪一步起作用"&gt;扩散模型在哪一步起作用？&lt;/h2&gt;
+&lt;p&gt;在
+这篇论文中，模型学习对描述物体部件的参数逐步去噪。每个部件都有自己的尺寸、位置、朝向和两个形状指数。确定这组参数后，改变点云密度就只需要重新采样，无需再走一遍去噪过程。&lt;/p&gt;
+&lt;p&gt;网页里的扶手椅由手工设定的参数构成。点击「模拟去噪」，程序会从受到扰动的参数逐渐插值到这把椅子。中途按下暂停，可以看到部件的位置、朝向和形状如何一起变化。&lt;/p&gt;
+&lt;p&gt;最后还有个小实验。选择「单体」，把两个指数都调到 1。先固定其中一个，调小另一个，再交换两者的数值。把模型转过四分之一圈，最容易看清两个指数分别影响哪个方向。&lt;/p&gt;</description></item></channel></rss>
