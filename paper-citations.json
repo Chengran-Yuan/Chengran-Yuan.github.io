@@ -1,0 +1,15 @@
+{
+  "minimum": 50,
+  "papers": {
+    "drama": {
+      "cluster": "10639588687289989083",
+      "count": 121,
+      "updated": "2026-12-25"
+    },
+    "drivescenegen": {
+      "cluster": "2068713092285497753",
+      "count": 63,
+      "updated": "2026-12-25"
+    }
+  }
+}
